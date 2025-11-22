@@ -1,0 +1,15 @@
+﻿@page
+@model ShoppingSystem.Pages.Supermarket.DetailsModel
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Supermarket Details</h1>
+
+<div>
+    <strong>Name:</strong> @Model.Supermarket.Name
+    <br />
+    <strong>Address:</strong> @Model.Supermarket.Address
+    <br />
+    <a href="@Url.Page("/Supermarket/Index")" class="btn btn-secondary">Back to List</a>
+</div>

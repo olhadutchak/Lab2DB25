@@ -1,0 +1,32 @@
+@model ShoppingOrderSystem.Models.Order
+
+<form asp-action="Create" method="post">
+    <div>
+        <label>Customer</label>
+        <select asp-for="CustomerId" asp-items="ViewBag.Customers" class="form-control"></select>
+    </div>
+
+    <div>
+        <label>Supermarket</label>
+        <select asp-for="SupermarketId" asp-items="ViewBag.Supermarkets" class="form-control"></select>
+    </div>
+
+    <div>
+        <label>Order Date</label>
+        <input asp-for="OrderDate" type="date" class="form-control" />
+    </div>
+
+    <div>
+        <label>Products</label>
+        @for (int i = 0; i < ViewBag.Products.Count; i++)
+        {
+            <div>
+                <input type="checkbox" name="SelectedProducts[@i].Id" value="@ViewBag.Products[i].Id" />
+                <label>@ViewBag.Products[i].Name</label>
+                <input type="number" name="SelectedProducts[@i].Quantity" placeholder="Quantity" />
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>

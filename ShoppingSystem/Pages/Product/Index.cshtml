@@ -1,0 +1,32 @@
+﻿@page
+@model ShoppingSystem.Pages.Product.ProductModel
+@{
+    ViewData["Title"] = "Product";
+}
+
+<h1>Product List</h1>
+<a href="@Url.Page("/Product/CreateProduct")" class="btn btn-success">Create New Product</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model.Product)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Price</td>
+                <td>
+                    <a href="@Url.Page("/Product/Edit", new { id = product.ProductId })">Edit</a> |
+                    <a href="@Url.Page("/Product/Details", new { id = product.ProductId })">Details</a>|
+                    <a href="@Url.Page("/Product/Delete", new { id = product.ProductId })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

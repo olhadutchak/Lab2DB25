@@ -1,0 +1,14 @@
+﻿@page "{id:int}"
+@model ShoppingSystem.Pages.Customer.DetailsModel
+@{
+    ViewData["Title"] = "Customer Details";
+}
+
+<h1>Customer Details</h1>
+
+<p><strong>First Name:</strong> @Model.Customer.FirstName</p>
+<p><strong>Last Name:</strong> @Model.Customer.LastName</p>
+<p><strong>Address:</strong> @Model.Customer.Address</p>
+<p><strong>Discount:</strong> @Model.Customer.Discount%</p>
+
+<a asp-page="/Customer/Index">Back to List</a>

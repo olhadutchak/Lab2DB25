@@ -1,0 +1,143 @@
+﻿@page
+@model ShoppingSystem.Pages.Orders.OrdersModel
+
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<h1>Orders</h1>
+<h2>Create New Order</h2>
+<form method="post" asp-page-handler="Create">
+    <div class="form-group">
+        <label for="CustomerId">Customer</label>
+        <select id="CustomerId" name="CustomerId" class="form-control">
+            @if (Model.Customers != null && Model.Customers.Any())
+            {
+                foreach (var customer in Model.Customers)
+                {
+                    <option value="@customer.CustomerId">@customer.LastName</option>
+                }
+            }
+            else
+            {
+                <option disabled>No customers available</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="SupermarketId">Supermarket</label>
+        <select id="SupermarketId" name="SupermarketId" class="form-control">
+            @if (Model.Supermarkets != null && Model.Supermarkets.Any())
+            {
+                foreach (var supermarket in Model.Supermarkets)
+                {
+                    <option value="@supermarket.Id">@supermarket.Name</option>
+                }
+            }
+            else
+            {
+                <option disabled>No supermarkets available</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="OrderDate">Order Date</label>
+        <input type="date" id="OrderDate" name="OrderDate" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create Order</button>
+</form>
+
+<h2>Order List</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Supermarket</th>
+            <th>Order Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Orders != null && Model.Orders.Any())
+        {
+            foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.Customer?.LastName</td>
+                    <td>@order.Supermarket?.Name</td>
+                    <td>@order.OrderDate.ToString("d")</td>
+                    <td>
+                        
+                        <form method="post" asp-page-handler="Details" asp-route-orderId="@order.Id">
+                            <button type="submit" class="btn btn-primary">View Details</button>
+                        </form>
+                        <form method="post" asp-page-handler="Delete" asp-route-orderId="@order.Id" onsubmit="return confirm('Are you sure you want to delete this order?');">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+               
+                        <form method="post" asp-page-handler="AddDetail" asp-route-orderId="@order.Id">
+                            <div class="form-group">
+                                <label for="ProductId">Product</label>
+                                <select id="ProductId" name="ProductId" class="form-control">
+                                    @if (Model.Products != null && Model.Products.Any())
+                                    {
+                                        foreach (var product in Model.Products)
+                                        {
+                                            <option value="@product.ProductId">@product.Name</option>
+                                        }
+                                    }
+                                   
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="Quantity">Quantity</label>
+                                <input type="number" id="Quantity" name="Quantity" class="form-control" min="1" />
+                            </div>
+
+                            <button type="submit" class="btn btn-success">Add Product</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="5">No orders available.</td></tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.OrderDetails != null && Model.OrderDetails.Any())
+{
+    <h2>Order Details</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var detail in Model.OrderDetails)
+            {
+                <tr>
+                    <td>@detail.Product.Name</td>
+                    <td>@detail.Quantity</td>
+                    <td>@detail.Product.Price.ToString("C")</td>
+                    
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No details available for this order.</p>
+}

@@ -1,0 +1,37 @@
+@model IEnumerable<ShoppingOrderSystem.Models.Order>
+
+
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<h1>Orders</h1>
+
+<p>
+    <a href="@Url.Action("Create", "Orders")">Create New Order</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.OrderDate)</th>
+            <th>@Html.DisplayNameFor(model => model.Customer.LastName)</th>
+            <th>@Html.DisplayNameFor(model => model.Supermarket.Name)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.OrderDate</td>
+                <td>@item.Customer?.LastName ?? "N/A"</td> <!-- Перевірка на null -->
+                <td>@item.Supermarket?.Name ?? "N/A"</td> <!-- Перевірка на null -->
+                <td>
+                    <a href="@Url.Action("Edit", "Orders", new { id = item.Id })">Edit</a> |
+                    <a href="@Url.Action("Delete", "Orders", new { id = item.Id })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

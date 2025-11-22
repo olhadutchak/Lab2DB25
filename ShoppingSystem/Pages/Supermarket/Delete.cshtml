@@ -1,0 +1,19 @@
+﻿@page
+@model ShoppingSystem.Pages.Supermarket.DeleteModel
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Are you sure you want to delete this supermarket?</h1>
+
+<div>
+    <strong>Name:</strong> @Model.Supermarket.Name
+    <br />
+    <strong>Address:</strong> @Model.Supermarket.Address
+</div>
+
+<form method="post">
+    <input type="hidden" name="Id" value="@Model.Supermarket.Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="@Url.Page("/Supermarket/Index")" class="btn btn-secondary">Cancel</a>
+</form>

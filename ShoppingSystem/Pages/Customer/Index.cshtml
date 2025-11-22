@@ -1,0 +1,46 @@
+﻿@page
+@model ShoppingSystem.Pages.Customer.CustomerModel
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<h1>Customers</h1>
+<a href="@Url.Page("/Customer/Create")" class="btn btn-success">Create</a>
+<form method="get">
+    <input type="text" name="searchQuery" value="@Model.SearchQuery" placeholder="SearchLastName" />
+    <button type="submit">Пошук</button>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                <a href="?sortOrder=@Model.LastNameSort">Last Name</a>
+            </th>
+            
+            <th>FirstName</th>
+            <th>
+                <a href="?sortOrder=@Model.AddressSort">Address</a>
+            </th>
+            <th>Discount</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var customer in Model.Customers)
+        {
+            <tr>
+                <td>@customer.LastName</td>
+                <td>@customer.FirstName</td>
+                <td>@customer.Address</td>
+                <td>@customer.Discount</td>
+                <td>
+                    <a href="@Url.Page("/Customer/Edit", new { id = customer.CustomerId })">Edit</a>|
+                    <a href="@Url.Page("/Customer/Details", new { id = customer.CustomerId })">Details</a>|
+                    <a href="@Url.Page("/Customer/Delete", new { id = customer.CustomerId })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

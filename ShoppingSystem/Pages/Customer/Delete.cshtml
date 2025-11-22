@@ -1,0 +1,29 @@
+﻿@page "{id:int}"
+@model ShoppingSystem.Pages.Customer.DeleteModel
+
+<h1>Delete Customer</h1>
+
+<p>Are you sure you want to delete this customer?</p>
+
+<div class="form-group">
+    <label><strong>First Name:</strong></label>
+    <p>@Model.Customer.FirstName</p>
+</div>
+<div class="form-group">
+    <label><strong>Last Name:</strong></label>
+    <p>@Model.Customer.LastName</p>
+</div>
+<div class="form-group">
+    <label><strong>Address:</strong></label>
+    <p>@Model.Customer.Address</p>
+</div>
+<div class="form-group">
+    <label><strong>Discount:</strong></label>
+    <p>@Model.Customer.Discount%</p>
+</div>
+
+<form method="post">
+    <input type="hidden" name="Customer.CustomerId" value="@Model.Customer.CustomerId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-page="/Customer/Index" class="btn btn-secondary">Cancel</a>
+</form>

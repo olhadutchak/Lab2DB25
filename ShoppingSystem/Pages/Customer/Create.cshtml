@@ -1,0 +1,27 @@
+﻿@page
+@model ShoppingSystem.Pages.Customer.CreateModel
+@{
+    ViewData["Title"] = "Create Customer";
+}
+
+<h1>Create Customer</h1>
+
+<form method="post">
+    <div>
+        <label asp-for="Customer.FirstName"></label>
+        <input asp-for="Customer.FirstName" />
+    </div>
+    <div>
+        <label asp-for="Customer.LastName"></label>
+        <input asp-for="Customer.LastName" />
+    </div>
+    <div>
+        <label asp-for="Customer.Address"></label>
+        <input asp-for="Customer.Address" />
+    </div>
+    <div>
+        <label asp-for="Customer.Discount"></label>
+        <input asp-for="Customer.Discount" />
+    </div>
+    <button type="submit">Save</button>
+</form>
